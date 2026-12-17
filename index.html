@@ -1,1038 +1,824 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>胡志明市｜跨年旅行手帳</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
-<style>
-:root {
-  --paper:#FFFCF6;
-  --ink:#3E3A39;
-  --coral:#F2A497;
-  --yellow:#F6D27A;
-  --blue:#A8D3E6;
-  --green:#B9DAA5;
-  --white:#fff;
-  --line:3px solid var(--ink);
-  --shadow:4px 4px 0 var(--ink);
-}
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:'Huninn',sans-serif;
-  line-height:1.7;
-}
-button { font:inherit; color:inherit; cursor:pointer; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>胡志明市｜跨年旅行手帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFCF6;
+      --ink: #3E3A39;
+      --coral: #F2A497;
+      --yellow: #F6D27A;
+      --blue: #A8D3E6;
+      --green: #B9DAA5;
+      --purple: #D8C4E8;
+      --white: #FFFFFF;
+      --line: 3px solid var(--ink);
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 2px 2px 0 var(--ink);
+    }
 
-.top-nav {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:var(--paper);
-  border-bottom:var(--line);
-  padding:10px 16px;
-}
-.top-nav-inner {
-  max-width:900px;
-  margin:auto;
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-.top-nav-inner::-webkit-scrollbar { display:none; }
-.top-nav a {
-  flex:0 0 auto;
-  text-decoration:none;
-  color:var(--ink);
-  font-size:14px;
-  padding:5px 12px;
-  border:2px solid var(--ink);
-  border-radius:999px;
-  background:var(--white);
-  transition:transform .18s ease, background-color .18s ease;
-}
-.top-nav a:hover {
-  background:var(--yellow);
-  transform:translateY(-2px);
-}
+    * {
+      box-sizing: border-box;
+    }
 
-.wrap { max-width:900px; margin:auto; padding:24px 20px 80px; }
-.eyebrow { letter-spacing:2px; font-size:12px; }
-h1,h2,h3,p { margin-top:0; }
-h1 { font-size:clamp(34px,8vw,58px); line-height:1.2; margin:10px 0; }
-h2 { font-size:25px; margin-bottom:16px; }
-h3 { font-size:19px; margin-bottom:8px; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Huninn', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      background-image: radial-gradient(#E5DEC9 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
 
-.hero {
-  background:var(--yellow);
-  border:var(--line);
-  border-radius:28px;
-  padding:28px 24px;
-  box-shadow:var(--shadow);
-  position:relative;
-  overflow:hidden;
-}
-.hero-grid {
-  display:grid;
-  grid-template-columns:1.25fr .95fr;
-  gap:18px;
-  align-items:center;
-}
-.hero p { margin-bottom:8px; }
-.hero-date { font-size:17px; }
-.countdown {
-  display:inline-block;
-  margin-top:12px;
-  background:var(--white);
-  border:2px solid var(--ink);
-  border-radius:16px;
-  padding:8px 16px;
-}
-.countdown strong { font-size:27px; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
 
-.scene-box {
-  background:var(--paper);
-  border:var(--line);
-  border-radius:22px;
-  padding:10px;
-}
-.scene-svg { width:100%; height:auto; display:block; }
+    /* Header Banner */
+    .header-card {
+      background: var(--white);
+      border: var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
 
-@keyframes floatSlow {
-  0%, 100% { transform:translateY(0); }
-  50% { transform:translateY(-5px); }
-}
-@keyframes driftCloud {
-  0%, 100% { transform:translateX(0); }
-  50% { transform:translateX(6px); }
-}
-@keyframes panelBounce {
-  0% { opacity:0; transform:translateY(12px) scale(.98); }
-  65% { opacity:1; transform:translateY(-3px) scale(1.005); }
-  100% { opacity:1; transform:translateY(0) scale(1); }
-}
-@keyframes tabPop {
-  0% { transform:scale(.95); }
-  60% { transform:scale(1.05); }
-  100% { transform:scale(1); }
-}
+    .tape {
+      position: absolute;
+      top: -8px;
+      left: 24px;
+      width: 76px;
+      height: 22px;
+      background: rgba(242, 164, 151, 0.75);
+      border: 2px solid var(--ink);
+      transform: rotate(-3deg);
+      border-radius: 4px;
+    }
 
-.anim-float { animation:floatSlow 3.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
-.anim-cloud { animation:driftCloud 5s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+    .tape.right {
+      left: auto;
+      right: 24px;
+      background: rgba(168, 211, 230, 0.8);
+      transform: rotate(3deg);
+    }
 
-section { margin-top:38px; scroll-margin-top:76px; }
-.card {
-  background:var(--white);
-  border:var(--line);
-  border-radius:22px;
-  padding:18px;
-  box-shadow:3px 3px 0 var(--ink);
-}
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.tag {
-  display:inline-block;
-  border:2px solid var(--ink);
-  border-radius:30px;
-  padding:2px 10px;
-  font-size:12px;
-  margin:2px 4px 2px 0;
-  background:var(--blue);
-}
-.tag.coral { background:var(--coral); }
-.tag.green { background:var(--green); }
-.tag.yellow { background:var(--yellow); }
-.must-badge {
-  display:inline-block;
-  background:var(--yellow);
-  border:2px solid var(--ink);
-  border-radius:999px;
-  padding:1px 9px;
-  font-size:12px;
-  margin-left:6px;
-  vertical-align:middle;
-}
-.style-pill {
-  display:inline-block;
-  background:#FFF5D9;
-  border:1.5px solid var(--ink);
-  border-radius:8px;
-  padding:1px 8px;
-  font-size:12px;
-  margin:4px 0 6px;
-}
-.transport-row {
-  margin-top:8px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-}
-.t-badge {
-  display:inline-block;
-  border:2px solid var(--ink);
-  border-radius:10px;
-  padding:1px 9px;
-  font-size:12px;
-}
-.t-grab { background:var(--blue); }
-.t-walk { background:var(--green); }
-.t-boat { background:var(--yellow); }
-.t-plane { background:var(--coral); }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
 
-.flight {
-  border-left:8px solid var(--blue);
-  margin-bottom:12px;
-}
-.flight.return { border-left-color:var(--coral); }
-.flight-route {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:12px 0;
-}
-.airport { font-size:25px; font-weight:bold; }
-.time { font-size:20px; }
-.muted { color:#77716d; font-size:13px; }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: 0.5px;
+    }
 
-.copy-row {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  margin-bottom:10px;
-}
-.copy-btn {
-  border:2px solid var(--ink);
-  background:var(--yellow);
-  border-radius:10px;
-  padding:4px 10px;
-  font-size:12px;
-}
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-.day-tabs {
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:4px 2px 14px;
-}
-.day-tab {
-  flex:0 0 auto;
-  border:2px solid var(--ink);
-  border-radius:14px;
-  background:var(--white);
-  padding:9px 15px;
-  transition:transform .2s ease, background-color .2s ease;
-}
-.day-tab.active {
-  background:var(--yellow);
-  box-shadow:2px 2px 0 var(--ink);
-  animation:tabPop .28s cubic-bezier(.34,1.56,.64,1);
-}
-.day-panel { display:none; }
-.day-panel.active {
-  display:block;
-  animation:panelBounce .38s cubic-bezier(.34,1.56,.64,1);
-}
-.day-heading {
-  border:var(--line);
-  border-radius:20px;
-  padding:15px;
-  background:var(--green);
-  margin-bottom:18px;
-}
-.timeline { border-left:3px dashed var(--ink); margin-left:12px; padding-left:20px; }
-.event { position:relative; margin:0 0 22px; }
-.event:before {
-  content:"";
-  position:absolute;
-  left:-29px; top:7px;
-  width:13px; height:13px;
-  border:2px solid var(--ink);
-  border-radius:50%;
-  background:var(--yellow);
-}
-.event-time { font-size:13px; color:#77716d; }
-.event-card {
-  background:var(--white);
-  border:2px solid var(--ink);
-  border-radius:17px;
-  padding:14px;
-  margin-top:5px;
-}
-.event-card.shopping { background:#FFF0EB; }
-.event-card.rest { background:#EEF6F8; }
-.event-card.food { background:#FFFBEB; }
-.event-card strong { font-size:17px; }
-.note {
-  background:#FFF5D9;
-  border:2px dashed var(--ink);
-  border-radius:15px;
-  padding:13px;
-  font-size:14px;
-}
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+    }
 
-.checklist-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.reset-btn {
-  border:2px solid var(--ink);
-  background:var(--paper);
-  border-radius:10px;
-  padding:4px 10px;
-  font-size:12px;
-}
-.checklist label {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:9px 0;
-  border-bottom:1px dashed #ccc;
-}
-.checklist label:last-child { border-bottom:0; }
-.checklist input { width:18px; height:18px; accent-color:#E99A8D; }
-.checklist input:checked + span { text-decoration:line-through; opacity:.55; }
-.progress {
-  height:12px;
-  background:#eee;
-  border:2px solid var(--ink);
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
-}
-.progress-bar { height:100%; width:0; background:var(--green); transition:width .3s; }
-footer { text-align:center; margin-top:45px; font-size:13px; }
+    .pill.coral { background: var(--coral); }
+    .pill.blue { background: var(--blue); }
+    .pill.green { background: var(--green); }
+    .pill.purple { background: var(--purple); }
 
-@media(max-width:720px) {
-  .hero-grid { grid-template-columns:1fr; }
-}
-@media(max-width:600px) {
-  .wrap { padding:18px 15px 60px; }
-  .grid { grid-template-columns:1fr; }
-  .hero { padding:22px 18px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto !important;
-    transition:none !important;
-    animation:none !important;
-  }
-}
-</style>
+    .countdown-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #FFF6DC;
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-box {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .meta-box strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      font-family: 'Huninn', sans-serif;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--ink);
+      background: var(--white);
+      border: var(--line);
+      border-radius: 14px;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--coral);
+      box-shadow: var(--shadow);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Section Panels */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .day-banner {
+      background: var(--blue);
+      border: var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-banner.d2 { background: var(--green); }
+    .day-banner.d3 { background: var(--yellow); }
+    .day-banner.d4 { background: var(--coral); }
+    .day-banner.d5 { background: var(--purple); }
+
+    .day-banner h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    /* Event Cards */
+    .event-card {
+      background: var(--white);
+      border: var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .event-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-tag {
+      background: var(--ink);
+      color: var(--white);
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .area-tag {
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #FFF9E6;
+    }
+
+    .area-tag.q1 { background: var(--blue); }
+    .area-tag.q3 { background: var(--coral); }
+
+    .event-title {
+      margin: 4px 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .event-desc {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: #4A4544;
+    }
+
+    .detail-list {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 3px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-map:hover {
+      background: var(--green);
+    }
+
+    /* Checklist & Memo */
+    .tool-card {
+      background: var(--white);
+      border: var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .tool-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 4px;
+      border-bottom: 1.5px dashed #E2DBD0;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--coral);
+      cursor: pointer;
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    textarea.memo-area {
+      width: 100%;
+      min-height: 160px;
+      font-family: 'Huninn', sans-serif;
+      font-size: 0.95rem;
+      padding: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: #FFFDF7;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .memo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #6B6563;
+    }
+
+    .btn-reset {
+      font-family: 'Huninn', sans-serif;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 1.4rem; }
+      .header-card, .event-card, .tool-card { padding: 14px; }
+    }
+  </style>
 </head>
 <body>
-
-<nav class="top-nav" aria-label="主要區塊導覽">
-  <div class="top-nav-inner">
-    <a href="#top">首頁</a>
-    <a href="#flight">航班</a>
-    <a href="#stay">住宿</a>
-    <a href="#itinerary">行程</a>
-    <a href="#packing">清單</a>
-    <a href="#notes">備忘錄</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-<header class="hero" id="top">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow">MY LITTLE TRAVEL JOURNAL · VIETNAM</div>
-      <h1>胡志明市<br>跨年旅行！</h1>
-      <p class="hero-date">2026.12.29 — 2027.01.02</p>
-      <p>第一次一起探索越南，收集五天的旅行回憶。</p>
-      <div class="countdown">
-        <div class="muted">距離出發還有</div>
-        <strong id="countdown">計算中</strong> 天
-      </div>
-      <div style="margin-top:15px">
-        <span class="tag coral">5天4夜</span>
-        <span class="tag">District 1</span>
-        <span class="tag green">跨年旅行</span>
-      </div>
-    </div>
-
-    <div class="scene-box">
-      <svg class="scene-svg" viewBox="0 0 360 220" role="img" aria-label="胡志明市繪本風插圖">
-        <rect x="0" y="0" width="360" height="220" rx="16" fill="#FFFCF6"/>
-        <circle cx="54" cy="44" r="20" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
-
-        <g class="anim-cloud">
-          <path d="M128 42h44a10 10 0 0 0 0-20 14 14 0 0 0-27-4 9 9 0 0 0-17 6 9 9 0 0 0 0 18z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-        </g>
-
-        <g class="anim-float">
-          <path d="M254 34l32-7-6 10 8 7-34 4z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M236 39q8-3 14-2" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
-        </g>
-
-        <rect x="226" y="74" width="38" height="106" rx="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
-        <path d="M264 106l24 8v66h-24z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-        <line x1="238" y1="90" x2="252" y2="90" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="238" y1="104" x2="252" y2="104" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="238" y1="118" x2="252" y2="118" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
-
-        <rect x="34" y="108" width="64" height="72" rx="6" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
-        <polygon points="30,108 66,76 102,108" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="59" y="54" width="14" height="22" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
-        <polygon points="56,54 66,38 76,54" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M58 180v-28a8 8 0 0 1 16 0v28z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
-
-        <path d="M312 180q-4-34 6-64" fill="none" stroke="#3E3A39" stroke-width="4" stroke-linecap="round"/>
-        <path d="M318 116q-22-12-36 2" fill="none" stroke="#B9DAA5" stroke-width="6" stroke-linecap="round"/>
-        <path d="M318 116q20-14 34 2" fill="none" stroke="#B9DAA5" stroke-width="6" stroke-linecap="round"/>
-        <path d="M318 116q-10-20-26-18" fill="none" stroke="#B9DAA5" stroke-width="6" stroke-linecap="round"/>
-
-        <rect x="0" y="180" width="360" height="40" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
-        <line x1="24" y1="200" x2="336" y2="200" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="10 10"/>
-
-        <g class="anim-float">
-          <circle cx="144" cy="176" r="11" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
-          <circle cx="182" cy="176" r="11" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
-          <path d="M144 176h38l-8-16h-22z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="164" cy="144" r="7" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
-          <polygon points="148,140 164,131 180,140" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-</header>
-
-<section id="flight">
-  <h2>✈️ 航班資訊</h2>
-  <div class="card flight">
-    <span class="tag">去程 · 12/29（二）</span>
-    <h3>Vietnam Airlines VN571</h3>
-    <div class="flight-route">
-      <div><div class="airport">TPE</div><div class="time">07:45</div><div class="muted">桃園機場 T2</div></div>
-      <div style="text-align:center">
-        <svg width="96" height="44" viewBox="0 0 96 44" role="img" aria-label="向右飛行飛機圖示">
-          <line x1="6" y1="22" x2="36" y2="22" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
-          <path d="M40 19h22l12 3-12 3H40l-4 6h-5l3-9-3-9h5z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M51 19l-6-11h6l9 11z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M51 25l-6 11h6l9-11z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="62" cy="22" r="1.6" fill="#3E3A39"/>
-          <circle cx="57" cy="22" r="1.6" fill="#3E3A39"/>
-        </svg>
-        <div class="muted" style="font-size:11px;margin-top:-4px">直飛 3h40m</div>
-      </div>
-      <div style="text-align:right"><div class="airport">SGN</div><div class="time">10:25</div><div class="muted">新山一機場 T2</div></div>
-    </div>
-    <div class="muted">經濟艙 · Airbus A321</div>
-  </div>
-  <div class="card flight return">
-    <span class="tag coral">回程 · 01/02（六）</span>
-    <h3>Vietnam Airlines VN570</h3>
-    <div class="flight-route">
-      <div><div class="airport">SGN</div><div class="time">16:45</div><div class="muted">新山一機場 T2</div></div>
-      <div style="text-align:center">
-        <svg width="96" height="44" viewBox="0 0 96 44" role="img" aria-label="向右飛行飛機圖示">
-          <line x1="6" y1="22" x2="36" y2="22" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
-          <path d="M40 19h22l12 3-12 3H40l-4 6h-5l3-9-3-9h5z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M51 19l-6-11h6l9 11z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M51 25l-6 11h6l9-11z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="62" cy="22" r="1.6" fill="#3E3A39"/>
-          <circle cx="57" cy="22" r="1.6" fill="#3E3A39"/>
-        </svg>
-        <div class="muted" style="font-size:11px;margin-top:-4px">直飛 3h25m</div>
-      </div>
-      <div style="text-align:right"><div class="airport">TPE</div><div class="time">21:10</div><div class="muted">桃園機場 T2</div></div>
-    </div>
-    <div class="muted">經濟艙 · Airbus A321</div>
-  </div>
-</section>
-
-<section id="stay">
-  <h2>🏡 住宿資訊</h2>
-  <div class="card">
-    <span class="tag green">第一郡 District 1</span>
-    <h3>Jessica’s home · Soho Residence</h3>
-    <div class="copy-row">
-      <span id="stayAddress">100 Cô Giang, Cầu Ông Lãnh, Ho Chi Minh City, Vietnam</span>
-      <button type="button" class="copy-btn" id="copyAddressBtn">複製地址</button>
-      <span id="copyStatus" class="muted"></span>
-    </div>
-    <div class="grid">
-      <div><div class="muted">入住時間</div><strong>12/29 14:00 後</strong></div>
-      <div><div class="muted">退房時間</div><strong>01/02 11:30–12:00</strong></div>
-      <div><div class="muted">房型</div><strong>兩房公寓</strong></div>
-      <div><div class="muted">床型</div><strong>兩張雙人床</strong></div>
-    </div>
-    <hr style="border:0;border-top:1px dashed #ccc;margin:15px 0">
-    <p class="muted">最多入住 5 位成人｜無早餐｜禁菸｜12 月 26 日之前無須支付任何費用（免費取消）<br>備選飯店參考：Signature / M Village Hotel Nguyễn Du / Alagon</p>
-    <strong>住宿總額 NT$17,454</strong>
-  </div>
-</section>
-
-<section id="itinerary">
-  <h2>🗓️ 每日旅行計畫</h2>
-  <p class="muted">點選日期切換行程。依照地理位置與順路順序排列，時間彈性運用。</p>
-  <div class="day-tabs" id="dayTabs">
-    <button type="button" class="day-tab active" data-day="0">12/29<br>抵達＆第一郡</button>
-    <button type="button" class="day-tab" data-day="1">12/30<br>湄公河一日遊</button>
-    <button type="button" class="day-tab" data-day="2">12/31<br>奧黛＆跨年夜</button>
-    <button type="button" class="day-tab" data-day="3">01/01<br>粉紅教堂＆三郡</button>
-    <button type="button" class="day-tab" data-day="4">01/02<br>伴手禮＆回程</button>
-  </div>
-
-  <div class="day-panel active" id="day0">
-    <div class="day-heading"><h3>DAY 1｜抵達胡志明市＆第一郡核心區</h3><div>12/29（二）・換匯、第一碗河粉、品牌巡禮與越式按摩</div></div>
-    <div class="timeline">
-      <div class="event">
-        <div class="event-time">10:25</div>
-        <div class="event-card">
-          <strong>抵達新山一機場</strong>
-          <p class="muted">搭乘 VN571 抵達，辦理入境手續、領取行李。</p>
-          <div class="transport-row"><span class="t-badge t-plane">✈️ 飛機 VN571</span></div>
+  <div class="container">
+    <!-- Top Summary Card -->
+    <header class="header-card">
+      <div class="tape"></div>
+      <div class="tape right"></div>
+      <div class="title-row">
+        <h1>🇻🇳 胡志明市｜跨年旅行手帳</h1>
+        <div class="badge-group">
+          <span class="pill coral">12/29 – 01/02</span>
+          <span class="pill blue">5天4夜</span>
+          <span class="pill green">4位大人同行</span>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ① · 出關後</div>
-        <div class="event-card shopping">
-          <strong>機場櫃檯換匯</strong><span class="must-badge">★ 必去</span>
-          <p class="muted">先於機場換取少量越盾現金（支付叫車與第一餐），進市區再到檳城市場旁銀樓換大額旅費。</p>
-          <div class="transport-row"><span class="t-badge t-grab">💵 現金換匯</span></div>
+      <div class="countdown-box" id="countdownBox">
+        <span>⏳ 出發倒數計算中...</span>
+        <span>🏨 住宿基地：Soho Residence</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <strong>✈️ 去程航班 VN571</strong>
+          12/29 10:25 抵達胡志明市
+        </div>
+        <div class="meta-box">
+          <strong>✈️ 回程航班 VN570</strong>
+          01/02 16:45 起飛返程
+        </div>
+        <div class="meta-box">
+          <strong>📍 行程亮點配置</strong>
+          D2 湄公河｜D3 08:00 咖啡公寓奧黛＋一郡＋跨年｜D4 粉紅教堂＋三郡逛街
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-wrap" aria-label="行程分頁">
+      <button class="tab-btn active" data-tab="day1">Day 1 (12/29)</button>
+      <button class="tab-btn" data-tab="day2">Day 2 (12/30)</button>
+      <button class="tab-btn" data-tab="day3">Day 3 (12/31)</button>
+      <button class="tab-btn" data-tab="day4">Day 4 (01/01)</button>
+      <button class="tab-btn" data-tab="day5">Day 5 (01/02)</button>
+      <button class="tab-btn" data-tab="tools">🎒 行前清單＆備忘</button>
+    </nav>
+
+    <!-- DAY 1 -->
+    <section id="day1" class="panel active">
+      <div class="day-banner">
+        <h2>Day 1｜12/29 (二) 抵達胡志明市＆入住 Soho Residence</h2>
+        <span class="pill">節奏：落地安頓＋第一郡初探</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">10:25</span>
+          <span class="area-tag">新山一國際機場 SGN</span>
+        </div>
+        <h3 class="event-title">搭乘 VN571 抵達胡志明市</h3>
+        <p class="event-desc">四人結伴通關、領取行李、確認網路與越南盾現金備用，準備前往市區。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tan+Son+Nhat+International+Airport">📍 機場地圖</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ② · 午餐</div>
-        <div class="event-card food">
-          <strong>Phở Việt Nam（第一郡河粉名店）</strong><span class="must-badge">★ 必吃</span>
-          <div class="style-pill">🍽️ 招牌石鍋河粉・米其林必比登推薦</div>
-          <p class="muted">先回飯店寄放行李後，步行前往享用熱騰騰的石鍋生牛肉河粉與現做河粉皮，開啟越南第一餐。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab 進市區</span><span class="t-badge t-walk">🚶 步行</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">中午 – 下午</span>
+          <span class="area-tag q1">住宿基地</span>
+        </div>
+        <h3 class="event-title">Soho Residence 放行李＆稍作休息</h3>
+        <p class="event-desc">先到住宿安置行李與整理衣物，養足精神再出門逛街吃美食。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Soho+Residence+Ho+Chi+Minh+City">📍 Soho Residence 地圖</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">14:00 後</div>
-        <div class="event-card rest">
-          <strong>入住 Soho Residence</strong>
-          <p>進房整理行李、稍作休息補充體力。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行進住</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">傍晚 – 晚間</span>
+          <span class="area-tag q1">第一郡 District 1</span>
+        </div>
+        <h3 class="event-title">第一郡晚餐＆散步暖身</h3>
+        <p class="event-desc">品嚐越式河粉、春捲或法式融合料理，順便熟悉市區步調與 Grab 叫車動線。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=District+1+Ho+Chi+Minh+City">📍 第一郡地圖</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section id="day2" class="panel">
+      <div class="day-banner d2">
+        <h2>Day 2｜12/30 (三) 湄公河一日遊</h2>
+        <span class="pill">節奏：水鄉體驗＋返市區放鬆</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">全天行程</span>
+          <span class="area-tag">湄公河三角洲 Mekong Delta</span>
+        </div>
+        <h3 class="event-title">湄公河一日遊</h3>
+        <p class="event-desc">體驗搭乘手划小船穿梭椰林水道、品嚐熱帶水果與當地特色午餐，感受與市區截然不同的南越水鄉風光。</p>
+        <ul class="detail-list">
+          <li><strong>貼心提醒：</strong>防曬、帽子、墨鏡、防蚊液與好走的鞋不可少。</li>
+          <li><strong>四人同行：</strong>注意集合時間與車程休息點，保持手機電量充足。</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mekong+Delta+Vietnam">📍 湄公河地圖</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ③ · 下午逛街第一站</div>
-        <div class="event-card shopping">
-          <strong>Rubies &amp; Tiệm Mềm（同門牌雙品牌）</strong><span class="must-badge">★ 必逛</span>
-          <div class="style-pill">👗 Rubies 簡約都會韓系｜🎀 Tiệm Mềm 溫柔法式少女風</div>
-          <p class="muted">地址：26 Lý Tự Trọng<br>同棟集合兩大必逛品牌：Rubies 主打實穿日常西裝褲與上衣；Tiệm Mềm 充滿棉麻、蕾絲與微甜約會洋裝。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">晚間</span>
+          <span class="area-tag q1">返回市區</span>
+        </div>
+        <h3 class="event-title">回到胡志明市休息＆洗漱早睡</h3>
+        <p class="event-desc">結束一日遊後回到 Soho Residence 休息，為隔天一早 08:00 的奧黛拍攝留足體力。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Soho+Residence+Ho+Chi+Minh+City">📍 回住宿地圖</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section id="day3" class="panel">
+      <div class="day-banner d3">
+        <h2>Day 3｜12/31 (四) 08:00 咖啡公寓奧黛＋一郡逛街＋跨年</h2>
+        <span class="pill">節奏：早晨美拍 → 第一郡選品 → 跨年倒數</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">08:00</span>
+          <span class="area-tag q1">第一郡 · 咖啡公寓</span>
+        </div>
+        <h3 class="event-title">08:00 咖啡公寓（The Cafe Apartment）奧黛拍攝</h3>
+        <p class="event-desc">一早 08:00 準時在咖啡公寓拍奧黛！趁白天光線明亮、人潮相對好掌控時捕捉美照，拍完後再依行程安排換裝與整理妝容。</p>
+        <ul class="detail-list">
+          <li><strong>集合重點：</strong>務必提前起床準時到場，確認服裝、配件與拍攝動線。</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Cafe+Apartment+42+Nguyen+Hue+District+1">📍 咖啡公寓地圖</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ④ · 下午茶</div>
-        <div class="event-card food">
-          <strong>Tonkin Egg Coffee（同條街順路喝）</strong><span class="must-badge">★ 必喝</span>
-          <div class="style-pill">☕ 綿密蛋咖啡・老宅復古氛圍</div>
-          <p class="muted">就在 Lý Tự Trọng 街附近！逛完 Rubies 步行過來喝杯招牌越式蛋咖啡歇腳。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行約 3 分鐘</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">日間時段</span>
+          <span class="area-tag q1">第一郡 District 1</span>
+        </div>
+        <h3 class="event-title">She By Shi</h3>
+        <p class="event-desc">甜辣與度假風兼具的超人氣選品店，位於咖啡公寓周邊，步行即可順路逛起來。</p>
+        <ul class="detail-list">
+          <li><strong>IG 帳號：</strong>@she.by.shi</li>
+          <li><strong>門市地址：</strong>1st Floor, 42 Tôn Thất Thiệp, phường Bến Nghé, Quận 1, Ho Chi Minh City</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=42+Ton+That+Thiep+Ben+Nghe+District+1+Ho+Chi+Minh+City">📍 導航 She By Shi</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ⑤ · 午後散策</div>
-        <div class="event-card food">
-          <strong>L'Usine（Đồng Khởi 旗艦店）</strong><span class="must-badge">★ 必訪</span>
-          <div class="style-pill">🥐 植栽選物咖啡廳・輕食甜點</div>
-          <p class="muted">步行轉進同起街（Đồng Khởi），逛一樓生活設計選物店、二樓喝杯冰飲吹冷氣。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行約 5 分鐘</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">日間時段</span>
+          <span class="area-tag q1">第一郡 District 1</span>
+        </div>
+        <h3 class="event-title">LSOUL</h3>
+        <p class="event-desc">近期在越南相當火紅的本地設計師品牌，主打緞面洋裝與俐落剪裁設計款，適合安排在第一郡購物路線中。</p>
+        <ul class="detail-list">
+          <li><strong>逛街重點：</strong>試穿洋裝與合身剪裁單品，留意尺寸版型。</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=LSOUL+Ho+Chi+Minh+City+District+1">📍 搜尋 LSOUL</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ⑥ · 下午逛街第二站</div>
-        <div class="event-card shopping">
-          <strong>DAPHALE STUDIOS</strong>
-          <div class="style-pill">✨ 時髦微辣・歐美 Y2K 剪裁女裝</div>
-          <p class="muted">主打修身短版上衣、馬甲背心與造型感長褲，跟前面的溫柔日常風完全不同，適合挑晚宴或拍照戰袍。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">日間時段</span>
+          <span class="area-tag q1">第一郡 District 1</span>
+        </div>
+        <h3 class="event-title">tatichu</h3>
+        <p class="event-desc">個性辣妹與街頭潮流風格女裝店，喜歡亮眼穿搭或造型單品可以在第一郡一併逛逛。</p>
+        <ul class="detail-list">
+          <li><strong>逛街重點：</strong>可與 She By Shi、LSOUL 排在同一段第一郡逛街時段。</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=tatichu+Ho+Chi+Minh+City">📍 搜尋 tatichu</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ⑦ · 傍晚逛街第三站</div>
-        <div class="event-card shopping">
-          <strong>Push Push &amp; FNOS（第一郡潮流線）</strong>
-          <div class="style-pill">🧢 Push Push 美式復古｜👖 FNOS 洗舊丹寧街頭潮牌</div>
-          <p class="muted">順路逛兩家街頭風格店：Push Push 主打中性寬鬆 T 恤與帽款；FNOS 專攻水洗刷色牛仔褲與工裝街頭單品，男女都能一起挑。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">深夜跨年</span>
+          <span class="area-tag q1">第一郡 · 跨年倒數</span>
+        </div>
+        <h3 class="event-title">2026 → 2027 跨年倒數</h3>
+        <p class="event-desc">與旅伴一起迎接新的一年！跨年夜人潮與交通管制較多，四人務必約定好集合點與回程叫車方式。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nguyen+Hue+Walking+Street+District+1+Ho+Chi+Minh+City">📍 阮惠街周邊地圖</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section id="day4" class="panel">
+      <div class="day-banner d4">
+        <h2>Day 4｜01/01 (五) 元旦粉紅教堂＋逛第三郡</h2>
+        <span class="pill">節奏：粉紅教堂打卡 → 第三郡女裝掃貨</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">上午 – 中午</span>
+          <span class="area-tag q3">第三郡周邊 · 粉紅教堂</span>
+        </div>
+        <h3 class="event-title">粉紅教堂（ Tân Định Church / Nhà thờ Tân Định ）</h3>
+        <p class="event-desc">元旦早晨來粉紅教堂拍外觀與街景，順勢銜接第三郡行程，建議留意開放時段與拍照禮儀。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tan+Dinh+Church+Pink+Church+Ho+Chi+Minh+City">📍 粉紅教堂地圖</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ⑧ · 晚餐</div>
-        <div class="event-card food">
-          <strong>Pizza 4P's（第一郡門市）</strong><span class="must-badge">★ 必吃</span>
-          <div class="style-pill">🍕 招牌布拉塔火腿披薩・螃蟹義大利麵</div>
-          <p class="muted">胡志明市人氣最高的窯烤披薩名店，建議出發前先線上訂位，必點自製起司與螃蟹番茄奶油義大利麵。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">下午</span>
+          <span class="area-tag q3">第三郡 District 3</span>
+        </div>
+        <h3 class="event-title">Château JUBIN（Jubin Studio）</h3>
+        <p class="event-desc">走甜美公主風路線的熱門店鋪，適合喜歡浪漫荷葉邊、蝴蝶結或甜美洋裝風格的女孩逛逛。</p>
+        <ul class="detail-list">
+          <li><strong>定位資訊：</strong>Phường Tân Sơn Hòa · Jubin Studio（位於第三郡逛街路線）</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jubin+Studio+Ho+Chi+Minh+City">📍 導航 Château JUBIN</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ⑨ · 睡前放鬆</div>
-        <div class="event-card rest">
-          <strong>Win Royal Spa（越式洗頭＆全身按摩）</strong><span class="must-badge">★ 必按</span>
-          <div class="style-pill">💆‍♀️ 越式舒壓洗頭・肩頸足底按摩</div>
-          <p class="muted">第一天搭早班機加逛街走了整天，晚上直接到第一郡口碑好評的 Win 按摩洗頭，按完回飯店超好睡。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">下午</span>
+          <span class="area-tag q3">第三郡 District 3</span>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DAY 2：湄公河一日遊 -->
-  <div class="day-panel" id="day1">
-    <div class="day-heading"><h3>DAY 2｜湄公河水鄉一日遊</h3><div>12/30（三）・木船遊河、椰林小舟與在地水鄉風光</div></div>
-    <div class="timeline">
-      <div class="event">
-        <div class="event-time">順序 ① · 上午出發</div>
-        <div class="event-card shopping">
-          <strong>湄公河一日遊接駁出發</strong><span class="must-badge">★ 必去</span>
-          <div class="style-pill">🚐 第一郡接送・南越水鄉一日體驗</div>
-          <p class="muted">早上自第一郡集合或搭行程專車前往湄公河三角洲，沿途欣賞南越鄉村與河道景致。</p>
-          <div class="transport-row">
-            <span class="t-badge t-grab">🚐 行程專車 / 接送</span>
-          </div>
+        <h3 class="event-title">LANE CÌ</h3>
+        <p class="event-desc">位於第三郡購物街上的女裝店，整條街上有不少服飾店可以連著一起逛、比對款式與試穿。</p>
+        <ul class="detail-list">
+          <li><strong>街區順逛：</strong>周邊也有其他服飾店可順路瀏覽。</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=LANE+CI+District+3+Ho+Chi+Minh+City">📍 導航 LANE CÌ</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ② · 上午至中午</div>
-        <div class="event-card">
-          <strong>湄公河木船遊河＆手搖椰子林小舟</strong><span class="must-badge">★ 必玩</span>
-          <div class="style-pill">🚤 河道遊船・水椰林小舟穿梭</div>
-          <p class="muted">搭船遊覽寬闊的湄公河水域，再換乘傳統手搖小舟穿梭於椰林水道之間，感受靜謐的水鄉綠意。</p>
-          <div class="transport-row">
-            <span class="t-badge t-boat">🚤 遊船 / 小舟</span>
-          </div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">下午</span>
+          <span class="area-tag q3">第三郡 District 3</span>
+        </div>
+        <h3 class="event-title">Moulin Rose</h3>
+        <p class="event-desc">在 IG 上很受歡迎的越南本地品牌，充滿浪漫與精緻細節設計，是第三郡必逛清單之一。</p>
+        <ul class="detail-list">
+          <li><strong>IG 帳號：</strong>@moulinrose.stu</li>
+          <li><strong>門市地址：</strong>48 Trần Quang Diệu, Ward 14, District 3, Ho Chi Minh City</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=48+Tran+Quang+Dieu+Ward+14+District+3+Ho+Chi+Minh+City">📍 導航 Moulin Rose</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ③ · 中午</div>
-        <div class="event-card food">
-          <strong>椰子糖工坊＆在地水鄉午餐</strong>
-          <div class="style-pill">🥥 椰子糖製作・熱帶水果與在地家常菜</div>
-          <p class="muted">參觀傳統椰子糖工坊、品嚐熱帶水果與蜂蜜茶，並在當地享用道地水鄉午餐補充體力。</p>
-          <div class="transport-row">
-            <span class="t-badge t-walk">🚶 步行</span>
-          </div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">10:30 – 21:30</span>
+          <span class="area-tag q3">第三郡 District 3</span>
+        </div>
+        <h3 class="event-title">Firefly Studio</h3>
+        <p class="event-desc">主打貼身剪裁與女性曲線的越南獨立女裝品牌，營業時間到晚上 21:30，逛街時間相當充裕。</p>
+        <ul class="detail-list">
+          <li><strong>IG 帳號：</strong>@firefly_studio.vn</li>
+          <li><strong>門市地址：</strong>816/24 Trường Sa, Q3, Nhiêu Lộc, Ho Chi Minh City（另有資訊列 220/118 Lê Văn Sỹ, phường 14, Quận 3，出發前可先私訊確認營業據點）</li>
+          <li><strong>營業時間：</strong>10:30 – 21:30</li>
+          <li><strong>聯絡電話：</strong>+84 78 331 6899</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=816+24+Truong+Sa+Quan+3+Ho+Chi+Minh+City">📍 導航 Firefly Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section id="day5" class="panel">
+      <div class="day-banner d5">
+        <h2>Day 5｜01/02 (六) 最後採買＆搭乘 VN570 返程</h2>
+        <span class="pill">節奏：整理行李 → 往機場 → 16:45 起飛</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">上午 – 午間</span>
+          <span class="area-tag q1">市區 / 住宿</span>
+        </div>
+        <h3 class="event-title">最後補貨、吃午餐＆打包行李</h3>
+        <p class="event-desc">把握最後時間買伴手禮或喝杯越式咖啡，檢查護照、機票資訊與戰利品打包重量，準備退房出發前往機場。</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Soho+Residence+Ho+Chi+Minh+City">📍 Soho Residence 地圖</a>
         </div>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ④ · 下午至傍晚返抵市區</div>
-        <div class="event-card rest">
-          <strong>返回第一郡＆休息充電</strong>
-          <div class="style-pill">🌆 回到 Soho Residence・舒緩乘船舟車勞頓</div>
-          <p class="muted">下午至傍晚乘車返回第一郡，回 Soho Residence 沖澡休息、吃頓輕鬆晚餐，替隔天 08:00 奧黛行程養足精神。</p>
-          <div class="transport-row">
-            <span class="t-badge t-grab">🚐 返程接送 / Grab</span>
-            <span class="t-badge t-walk">🚶 步行</span>
-          </div>
+      <div class="event-card">
+        <div class="event-top">
+          <span class="time-tag">16:45</span>
+          <span class="area-tag">新山一國際機場 SGN</span>
+        </div>
+        <h3 class="event-title">搭乘 VN570 起飛返程</h3>
+        <p class="event-desc">建議提早預留市區塞車與機場報到安檢時間，四人一起順利登機、平安返家！</p>
+        <div class="card-actions">
+          <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tan+Son+Nhat+International+Airport">📍 機場地圖</a>
         </div>
       </div>
-    </div>
-    <div class="note">小提醒：郊區水鄉往返車程較長，建議提前確認集合時間、隨身帶防曬與防蚊用品，並早點休息迎接隔天 08:00 奧黛行程。</div>
-  </div>
+    </section>
 
-  <!-- DAY 3：08:00 奧黛一店（咖啡公寓）＋第一郡白天逛街喝咖啡＋跨年夜 -->
-  <div class="day-panel" id="day2">
-    <div class="day-heading"><h3>DAY 3｜08:00 奧黛一店（咖啡公寓）＆浪漫跨年夜</h3><div>12/31（四）・咖啡公寓奧黛造型拍照、第一郡漫遊與迎接 2027！</div></div>
-    <div class="timeline">
-      <div class="event">
-        <div class="event-time">08:00 · 早晨重頭戲</div>
-        <div class="event-card shopping">
-          <strong>奧黛體驗 一店（咖啡公寓 The Cafe Apartment）</strong><span class="must-badge">★ 必拍</span>
-          <div class="style-pill">👘 奧黛一店・08:00 換裝妝造與咖啡公寓拍攝</div>
-          <p class="muted">地址：42 Nguyễn Huệ, District 1（咖啡公寓）<br>早上 08:00 前往位於咖啡公寓的一店進行奧黛挑選、妝髮與拍攝，結合老公寓陽台與第一郡街景留下紀念照。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
+    <!-- TOOLS TAB -->
+    <section id="tools" class="panel">
+      <div class="tool-card">
+        <h3>🎒 四人行前檢查清單（自動保存在本機瀏覽器）</h3>
+        <label class="check-item"><input type="checkbox" data-key="passport"><span>護照效期確認＆電子/紙本機票憑證</span></label>
+        <label class="check-item"><input type="checkbox" data-key="aodai"><span>Day 3 08:00 咖啡公寓奧黛拍攝服裝、配件與鞋子</span></label>
+        <label class="check-item"><input type="checkbox" data-key="mekong"><span>Day 2 湄公河一日遊防曬、防蚊、墨鏡與輕便鞋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="cash"><span>越南盾現金／信用卡＆Grab 帳號綁定測試</span></label>
+        <label class="check-item"><input type="checkbox" data-key="power"><span>行動電源、轉接頭/充電線＆網卡/漫遊開通</span></label>
+        <label class="check-item"><input type="checkbox" data-key="nye"><span>跨年夜保暖/穿搭配件＆四人集合暗號/地點</span></label>
       </div>
 
-      <div class="event">
-        <div class="event-time">順序 ② · 上午至中午喝咖啡</div>
-        <div class="event-card food">
-          <strong>Tonkin Egg Coffee（蛋咖啡歇腳）</strong><span class="must-badge">★ 必喝</span>
-          <div class="style-pill">☕ 綿密蛋咖啡・老宅復古氛圍</div>
-          <p class="muted">拍完奧黛後在第一郡來杯招牌越式蛋咖啡，細緻奶泡與咖啡香氣順滑濃郁，適合坐下來休息聊天。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
+      <div class="tool-card">
+        <h3>📝 旅伴備忘錄</h3>
+        <textarea id="memoInput" class="memo-area" placeholder="可以在這裡記下想買的款式、四人分帳備忘、集合時間或店家確認紀錄..."></textarea>
+        <div class="memo-footer">
+          <span id="memoStatus">已自動儲存</span>
+          <button type="button" class="btn-reset" id="clearMemoBtn">清空備忘錄</button>
         </div>
       </div>
-
-      <div class="event">
-        <div class="event-time">順序 ③ · 中午至下午選物咖啡</div>
-        <div class="event-card food">
-          <strong>L'Usine（選物咖啡廳）</strong><span class="must-badge">★ 必訪</span>
-          <div class="style-pill">🥐 植栽選物咖啡廳・輕食甜點</div>
-          <p class="muted">融合法式殖民風與現代選物空間的咖啡廳，白天吹冷氣喝冰飲、吃輕食或逛逛設計小物都很舒服。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ④ · 下午巧克力午茶</div>
-        <div class="event-card food">
-          <strong>Maison Marou（越南頂級手工巧克力）</strong><span class="must-badge">★ 必喝</span>
-          <div class="style-pill">🍫 濃厚熱可可・法式可可甜點</div>
-          <p class="muted">以越南在地可可豆製作的精品巧克力品牌，可喝杯熱可可或吃可可甜點，也能順便挑跨年禮物。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑤ · 下午第一郡逛街</div>
-        <div class="event-card shopping">
-          <strong>Rubies &amp; Tiệm Mềm（26 Lý Tự Trọng）</strong><span class="must-badge">★ 必逛</span>
-          <div class="style-pill">👗 Rubies 簡約都會韓系｜🎀 Tiệm Mềm 溫柔法式少女風</div>
-          <p class="muted">同門牌雙品牌一次逛：Rubies 主打俐落剪裁日常服飾；Tiệm Mềm 充滿溫柔蕾絲、棉麻與甜美洋裝。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑥ · 下午第一郡時髦女裝</div>
-        <div class="event-card shopping">
-          <strong>DAPHALE STUDIOS</strong>
-          <div class="style-pill">✨ 時髦微辣・歐美 Y2K 剪裁女裝</div>
-          <p class="muted">主打修身剪裁上衣、造型背心與俐落長褲，風格鮮明時髦，適合挑選跨年夜或聚會穿搭。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑦ · 下午第一郡潮流線</div>
-        <div class="event-card shopping">
-          <strong>Push Push &amp; FNOS</strong>
-          <div class="style-pill">🧢 Push Push 美式復古｜👖 FNOS 洗舊丹寧街頭潮牌</div>
-          <p class="muted">第一郡人氣街頭服飾店，Push Push 偏美式休閒與帽款，FNOS 擅長刷色丹寧與工裝潮流單品。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑧ · 下午阮廌街逛街</div>
-        <div class="event-card shopping">
-          <strong>Nguyễn Trãi（阮廌街）自由逛街</strong>
-          <div class="style-pill">🛍️ 第一郡在地服飾・鞋包設計一條街</div>
-          <p class="muted">第一郡熱鬧的服飾與鞋包逛街街區，可以補齊想買的單品或逛逛在地小店。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑨ · 傍晚回住宿休息換裝</div>
-        <div class="event-card rest">
-          <strong>回 Soho Residence 休息、換裝整裝</strong>
-          <p>下午先回 Soho Residence 沖澡小睡、換上跨年戰袍與整理妝容，避開傍晚尖峰車潮並蓄足跨年夜體力。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑩ · 晚上跨年大餐</div>
-        <div class="event-card food">
-          <strong>Kobe Bistro By Chef David Thai / Lune Restaurant and Bar</strong><span class="must-badge">★ 必吃</span>
-          <div class="style-pill">🍷 法式精緻料理・跨年儀式感晚餐</div>
-          <p class="muted">兩間都在第一郡核心區！<strong>Kobe Bistro</strong> 主打法式小酒館牛排與創意料理；<strong>Lune Restaurant and Bar</strong> 氛圍浪漫有調酒，跨年夜務必提前訂位。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ⑪ · 深夜倒數煙火</div>
-        <div class="event-card shopping">
-          <strong>阮惠街步行街＆西貢河畔跨年煙火</strong><span class="must-badge">★ 必去</span>
-          <p>步行前往阮惠街（Nguyễn Huệ）與西貢河岸加入跨年人潮，一起倒數看煙火迎接 2027！（注意隨身包包與散場步行路線）</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="note">小提醒：咖啡公寓一店建議提前確認 08:00 預約時段與大樓出入動線；跨年夜人潮多，注意隨身財物與休息時間。</div>
+    </section>
   </div>
 
-  <!-- DAY 4：粉紅教堂＆逛三郡 -->
-  <div class="day-panel" id="day3">
-    <div class="day-heading"><h3>DAY 4｜粉紅教堂＆逛三郡</h3><div>01/01（五）・元旦走訪粉紅教堂與第三郡設計選品聚落</div></div>
-    <div class="timeline">
-      <div class="event">
-        <div class="event-time">順序 ① · 上午地標拍照</div>
-        <div class="event-card shopping">
-          <strong>粉紅教堂（耶穌聖心堂 Nhà thờ Tân Định）</strong><span class="must-badge">★ 必拍</span>
-          <div class="style-pill">💒 夢幻粉紅哥德式教堂・第三郡經典地標</div>
-          <p class="muted">地址：289 Hai Bà Trưng, Phường 8, Quận 3<br>醒目的粉紅色外觀與精緻尖塔建築，元旦白天拍照光線明亮，可與教堂外景合影後再往 Trần Quang Diệu 一帶移動。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
+  <script>
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
 
-      <div class="event">
-        <div class="event-time">順序 ② · 逛三郡第一站</div>
-        <div class="event-card shopping">
-          <strong>Viery</strong><span class="must-badge">★ 必逛</span>
-          <div class="style-pill">🤍 輕熟優雅・俐落剪裁設計師品牌</div>
-          <p class="muted">地址：14 Trần Quang Diệu<br>質感襯衫、削肩背心與修身連身裙，剪裁乾淨俐落非常有氣質。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
 
-      <div class="event">
-        <div class="event-time">順序 ③ · 逛三郡第二站</div>
-        <div class="event-card shopping">
-          <strong>Bunnyhill Concept</strong><span class="must-badge">★ 必逛</span>
-          <div class="style-pill">🧸 復古可愛・日韓雜貨與設計選品</div>
-          <p class="muted">地址：25 Trần Quang Diệu（就在斜對面）<br>充滿童趣與文青氣息的選物空間，除了衣服也很好買特色包包、飾品與小物。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行即達</span></div>
-        </div>
-      </div>
+    // Countdown to 2026-12-29 10:25
+    function updateCountdown() {
+      const box = document.getElementById('countdownBox');
+      if (!box) return;
+      const departure = new Date('2026-12-29T10:25:00+07:00').getTime();
+      const endTrip = new Date('2027-01-02T16:45:00+07:00').getTime();
+      const now = Date.now();
+      const diff = departure - now;
 
-      <div class="event">
-        <div class="event-time">順序 ④ · 逛三郡第三站</div>
-        <div class="event-card shopping">
-          <strong>Lane Cì</strong><span class="must-badge">★ 必逛</span>
-          <div class="style-pill">🌸 韓系清新・溫柔甜美針織與裙裝</div>
-          <p class="muted">地址：27 Trần Quang Diệu（緊鄰 Bunnyhill 隔壁）<br>柔和色系針織上衣、蓬蓬裙與日常穿搭單品，好搭又不容易出錯。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行即達</span></div>
-        </div>
-      </div>
+      let statusText = '';
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        statusText = `⏳ 距離出發還有 <strong>${days} 天 ${hours} 小時</strong>（12/29 10:25 VN571）`;
+      } else if (now >= diff && now <= endTrip) {
+        statusText = `🎉 <strong>胡志明市跨年旅行進行中！</strong>`;
+      } else {
+        statusText = `✨ <strong>跨年旅行圓滿完成！</strong>`;
+      }
 
-      <div class="event">
-        <div class="event-time">順序 ⑤ · 逛三郡延伸選品</div>
-        <div class="event-card shopping">
-          <strong>THE FANCÉ</strong><span class="must-badge">★ 必逛</span>
-          <div class="style-pill">💃 甜辣個性・馬甲蕾絲與 Y2K 女裝</div>
-          <p class="muted">地址：158 Huỳnh Văn Bánh（鄰近第三郡／富潤郡交界，搭車順路）<br>極具設計感的馬甲上衣、不規則剪裁裙裝與甜辣套裝，風格鮮明好逛。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab 約 5 分鐘</span></div>
-        </div>
-      </div>
+      box.innerHTML = `<span>${statusText}</span><span>🏨 住宿基地：Soho Residence</span>`;
+    }
+    updateCountdown();
 
-      <div class="event">
-        <div class="event-time">順序 ⑥ · 午餐</div>
-        <div class="event-card food">
-          <strong>黃蘭螃蟹米苔目 Bánh Canh Cua Hoàng Lan</strong><span class="must-badge">★ 必吃</span>
-          <div class="style-pill">🦀 蟹膏濃郁湯頭・記得加點炸油條！</div>
-          <p class="muted">地址：484 Vĩnh Viễn, Quận 10（逛完三郡搭 Grab 過去很順路）<br>在地人超愛的老店，觀光客少、價格平實！一碗滿滿蟹箝肉、蝦子、魚漿與豬肉，湯頭熬入濃郁蟹膏，<strong>務必加點油條（Bánh Quẩy）吸湯汁</strong>。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab 約 8 分鐘</span></div>
-        </div>
-      </div>
+    // Checklist persistence
+    const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    const CHECK_STORAGE_KEY = 'hcmc_2026_checklist_v1';
+    let savedChecks = {};
+    try {
+      savedChecks = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || '{}');
+    } catch (e) {}
 
-      <div class="event">
-        <div class="event-time">順序 ⑦ · 下午咖啡歇腳</div>
-        <div class="event-card food">
-          <strong>Trung Nguyên Legend（中原傳奇咖啡）</strong><span class="must-badge">★ 必喝</span>
-          <div class="style-pill">☕ 越南國民精品咖啡・能量滴漏咖啡</div>
-          <p class="muted">逛街與用餐後喝杯中原傳奇的滴漏或冰咖啡提神休息，順便挑喜歡的味道。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
+    checkboxes.forEach(cb => {
+      const key = cb.dataset.key;
+      if (savedChecks[key]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        savedChecks[key] = cb.checked;
+        try {
+          localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(savedChecks));
+        } catch (e) {}
+      });
+    });
 
-      <div class="event">
-        <div class="event-time">順序 ⑧ · 傍晚按摩放鬆</div>
-        <div class="event-card rest">
-          <strong>Miu Miu Spa（胡志明市人氣按摩）</strong><span class="must-badge">★ 必按</span>
-          <div class="style-pill">🌿 精油芳療・熱石按摩（附薑茶點心）</div>
-          <p class="muted">逛完粉紅教堂與三郡後安排 Miu Miu Spa（建議提前線上預約），用精油或熱石按摩舒緩雙腳與肩頸。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
+    // Memo persistence
+    const memoInput = document.getElementById('memoInput');
+    const memoStatus = document.getElementById('memoStatus');
+    const clearMemoBtn = document.getElementById('clearMemoBtn');
+    const MEMO_STORAGE_KEY = 'hcmc_2026_memo_v1';
 
-      <div class="event">
-        <div class="event-time">順序 ⑨ · 晚上晚餐</div>
-        <div class="event-card food">
-          <strong>Quán Nem（米其林推薦炸春捲）</strong><span class="must-badge">★ 必吃</span>
-          <div class="style-pill">🥢 招牌方形海鮮炸春捲・烤肉米線</div>
-          <p class="muted">晚餐前往 Quán Nem 品嚐酥脆方形蟹肉春捲（Nem Cua Bể）與烤肉米線，元旦夜晚吃得滿足再回住宿整理行李。</p>
-          <div class="transport-row"><span class="t-badge t-grab">🚕 Grab</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="note">小提醒：元旦部分店家與餐廳營業時間可能微調，出發前建議先確認門市營業狀態與預約時段。</div>
-  </div>
+    try {
+      const savedMemo = localStorage.getItem(MEMO_STORAGE_KEY);
+      if (savedMemo) memoInput.value = savedMemo;
+    } catch (e) {}
 
-  <div class="day-panel" id="day4">
-    <div class="day-heading"><h3>DAY 5｜伴手禮採買＆回家日</h3><div>01/02（六）・把滿滿戰利品與回憶帶回家</div></div>
-    <div class="timeline">
-      <div class="event">
-        <div class="event-time">順序 ① · 上午</div>
-        <div class="event-card">
-          <strong>早餐、最後打包行李</strong>
-          <p>檢查護照、退稅單據、充電器與所有戰利品。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
+    memoInput.addEventListener('input', () => {
+      try {
+        localStorage.setItem(MEMO_STORAGE_KEY, memoInput.value);
+        memoStatus.textContent = '已自動儲存';
+      } catch (e) {
+        memoStatus.textContent = '無法儲存於本機';
+      }
+    });
 
-      <div class="event">
-        <div class="event-time">11:30 – 12:00</div>
-        <div class="event-card rest">
-          <strong>退房＆寄放行李</strong>
-          <p class="muted">辦理 Soho Residence 退房，將行李寄放在櫃檯。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">順序 ② · 中午至下午</div>
-        <div class="event-card shopping">
-          <strong>第一郡伴手禮最後衝刺</strong><span class="must-badge">★ 必買</span>
-          <p>順路帶齊 <strong>Maison Marou 巧克力禮盒</strong>、<strong>Trung Nguyên 咖啡豆/G7 咖啡</strong>、帶皮腰果與越南果乾，回住宿領行李後前往機場（建議 14:15 前出發）。</p>
-          <div class="transport-row"><span class="t-badge t-walk">🚶 步行</span><span class="t-badge t-grab">🚕 Grab 前往機場</span></div>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="event-time">16:45 – 21:10</div>
-        <div class="event-card">
-          <strong>搭乘 VN570 返回台灣</strong>
-          <p class="muted">SGN 新山一機場 T2 → TPE 桃園機場 T2</p>
-          <div class="transport-row"><span class="t-badge t-plane">✈️ 飛機 VN570</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="packing">
-  <h2>🧳 行李準備清單</h2>
-  <div class="card checklist">
-    <div class="checklist-head">
-      <div class="muted">勾選後會自動儲存並更新進度</div>
-      <button type="button" class="reset-btn" id="resetChecksBtn">重設勾選</button>
-    </div>
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-    <div id="progressText" class="muted">0 / 0 已完成</div>
-    <label><input type="checkbox"><span>護照</span></label>
-    <label><input type="checkbox"><span>電子機票／訂位紀錄（去回程）</span></label>
-    <label><input type="checkbox"><span>越南電子簽證（e-Visa 紙本列印）</span></label>
-    <label><input type="checkbox"><span>住宿訂單與入住資訊</span></label>
-    <label><input type="checkbox"><span>信用卡、台幣/美金現金、越南盾</span></label>
-    <label><input type="checkbox"><span>手機、充電器、行動電源</span></label>
-    <label><input type="checkbox"><span>轉接插頭</span></label>
-    <label><input type="checkbox"><span>換洗衣物、內衣褲</span></label>
-    <label><input type="checkbox"><span>保養品、化妝品</span></label>
-    <label><input type="checkbox"><span>防曬用品、墨鏡</span></label>
-    <label><input type="checkbox"><span>常備藥品（腸胃藥、暈船藥）</span></label>
-    <label><input type="checkbox"><span>購物用摺疊袋</span></label>
-  </div>
-</section>
-
-<section id="notes">
-  <h2>📝 旅行備忘錄</h2>
-  <div class="card">
-    <h3>還想去的地方＆必吃筆記</h3>
-    <p class="muted">先把想去的店家、餐廳或臨時想買的東西記在這裡（自動儲存在瀏覽器中）。</p>
-    <textarea id="memo" placeholder="例如：黃蘭螃蟹米苔目一定要加點油條！Miu Miu Spa 記得先上網預約..." style="width:100%;min-height:130px;padding:12px;border:2px solid var(--ink);border-radius:13px;font:inherit;background:var(--paper)"></textarea>
-    <button type="button" id="saveMemo" style="margin-top:10px;border:2px solid var(--ink);background:var(--yellow);border-radius:12px;padding:8px 15px">儲存備忘錄</button>
-    <span id="saveStatus" class="muted"></span>
-  </div>
-</section>
-
-<footer>
-  <div style="font-size:28px">☀️ 🌴 🥥</div>
-  <strong>Have a lovely trip!</strong>
-  <p>2026–2027 · Ho Chi Minh City</p>
-</footer>
-</main>
-
-<script>
-// 計算距離出發日（2026-12-29 07:45 +08:00）的剩餘天數
-const tripDate = new Date('2026-12-29T07:45:00+08:00');
-function updateCountdown() {
-  const now = new Date();
-  const days = Math.max(0, Math.ceil((tripDate - now) / 86400000));
-  document.getElementById('countdown').textContent = days;
-}
-updateCountdown();
-
-// 每日行程分頁切換
-const tabs = document.querySelectorAll('.day-tab');
-const panels = document.querySelectorAll('.day-panel');
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    tabs.forEach(t => t.classList.remove('active'));
-    panels.forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    const targetPanel = document.getElementById('day' + tab.dataset.day);
-    targetPanel.classList.add('active');
-  });
-});
-
-// 行李清單勾選狀態與進度條（使用 localStorage key: hcm-trip-checks-v2）
-const CHECK_KEY = 'hcm-trip-checks-v2';
-const checks = [...document.querySelectorAll('.checklist input')];
-function loadChecks() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '[]');
-    checks.forEach((c, i) => { c.checked = Boolean(saved[i]); });
-  } catch (e) {}
-}
-function saveChecks() {
-  try {
-    localStorage.setItem(CHECK_KEY, JSON.stringify(checks.map(c => c.checked)));
-  } catch (e) {}
-}
-function updateProgress() {
-  const total = checks.length;
-  const done = checks.filter(c => c.checked).length;
-  document.getElementById('progressBar').style.width =
-    (total ? done / total * 100 : 0) + '%';
-  document.getElementById('progressText').textContent =
-    `${done} / ${total} 已完成`;
-}
-loadChecks();
-updateProgress();
-checks.forEach(c => c.addEventListener('change', () => {
-  saveChecks();
-  updateProgress();
-}));
-document.getElementById('resetChecksBtn').addEventListener('click', () => {
-  checks.forEach(c => { c.checked = false; });
-  saveChecks();
-  updateProgress();
-});
-
-// 複製住宿地址按鈕
-const copyBtn = document.getElementById('copyAddressBtn');
-copyBtn.addEventListener('click', async () => {
-  const addr = document.getElementById('stayAddress').textContent.trim();
-  const status = document.getElementById('copyStatus');
-  try {
-    await navigator.clipboard.writeText(addr);
-    status.textContent = '已複製地址！';
-  } catch (e) {
-    status.textContent = '請手動選取複製地址。';
-  }
-});
-
-// 旅行備忘錄儲存（使用 localStorage key: hcm-trip-memo）
-const memo = document.getElementById('memo');
-try {
-  memo.value = localStorage.getItem('hcm-trip-memo') || '';
-} catch (e) {}
-document.getElementById('saveMemo').addEventListener('click', () => {
-  try {
-    localStorage.setItem('hcm-trip-memo', memo.value);
-    document.getElementById('saveStatus').textContent = ' 已儲存！';
-  } catch (e) {
-    document.getElementById('saveStatus').textContent = ' 無法儲存，請複製備忘錄內容。';
-  }
-});
-</script>
+    clearMemoBtn.addEventListener('click', () => {
+      memoInput.value = '';
+      try {
+        localStorage.removeItem(MEMO_STORAGE_KEY);
+      } catch (e) {}
+      memoStatus.textContent = '已清空';
+    });
+  </script>
 </body>
 </html>
